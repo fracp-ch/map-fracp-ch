@@ -85,35 +85,12 @@
         margin-top: 1px;
       }
 
-
       #teikei-app {
         display: block;
         width: 100%;
-        min-height: 100vh;
+        padding-top: 75px;
+        height: calc(100vh - 75px);
         background-color: #397766;
-      }
-
-      .teikei-embed .user-nav {
-        top: 200px !important;
-      }
-
-      .teikei-embed .entries-nav, .teikei-embed .account-nav, .teikei-embed .account-nav-login {
-        right: 20px !important;
-      }
-
-      .teikei-embed .button-help {
-        right: initial !important;
-        left: 30px !important;
-      }
-
-      .teikei-embed .entries-nav {
-        top: 85px !important;
-      }
-
-      @media (min-width: 760px) {
-        .teikei-embed .user-nav {
-          top: 90px !important;
-        }
       }
     </style>
   </head>
@@ -137,13 +114,21 @@
     <div
       id="teikei-app"
       data-base-url="/#"
-      data-country="CH-fr"
-      data-external-help-url="https://fracp.ch/carte"
-      data-api-base-url="https://api.ernte-teilen.org"
-      data-assets-base-url="https://map.ernte-teilen.org/assets"
       data-display-locale="fr-CH"
       data-user-communication-locale="fr-CH"
+      data-country="CH-fr"
+      data-api-base-url="https://api.ernte-teilen.org"
     ></div>
-    <script src="https://map.ernte-teilen.org/main.js"></script>
+    <link
+      rel="modulepreload"
+      href="https://embed.ernte-teilen.org/main.js"
+    />
+    <script
+      type="module"
+      src="https://embed.ernte-teilen.org/teikei-loader.js"
+      data-teikei-loader="true"
+      data-js="https://embed.ernte-teilen.org/main.js"
+      data-host="#teikei-app"
+    ></script>
   </body>
 </html>
